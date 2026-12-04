@@ -4,6 +4,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
+ImageProvider? resolveCardImage(String? path) {
+  if (path == null || path.trim().isEmpty) return null;
+
+  final value = path.trim();
+
+  if (value.startsWith('http://') || value.startsWith('https://')) {
+    return NetworkImage(value);
+  }
+
+  return AssetImage(value);
+}
+
 class NewsFeedCard extends StatelessWidget {
   final String userName;
   final String postContent;
@@ -24,31 +36,9 @@ class NewsFeedCard extends StatelessWidget {
     this.isAbsCbn = false,
   });
 
-  // Profile Avatar
-  Widget buildAvatar() {
-    return CircleAvatar(
-      radius: 20.r,
-      backgroundColor: Colors.grey[300],
-      child: ClipOval(
-        child: avatarUrl != null
-            ? Image.network(
-                avatarUrl!,
-                width: 40.w,
-                height: 40.h,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) =>
-                    buildFallbackAvatar(),
-              )
-            : buildFallbackAvatar(),
-      ),
-    );
-  }
-
   Widget buildFallbackAvatar() {
     if (isAbsCbn) {
       return Container(
-        width: 40.w,
-        height: 40.h,
         color: Colors.white,
         alignment: Alignment.center,
         child: const Text(
@@ -65,44 +55,88 @@ class NewsFeedCard extends StatelessWidget {
     return const Icon(Icons.person, color: Colors.grey);
   }
 
-  // Post Image
-  Widget buildPostImage() {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8.r),
-      child: Image.network(
-        postImageUrl!,
-        width: double.infinity,
-        height: 180.h,
-        fit: BoxFit.contain,
-        loadingBuilder: (context, child, progress) {
-          if (progress == null) return child;
+  Widget buildAvatar() {
+    final image = resolveCardImage(avatarUrl);
 
-          return Container(
-            height: 180.h,
-            width: double.infinity,
-            color: Colors.grey[200],
-            child: const Center(child: CircularProgressIndicator()),
-          );
-        },
-        errorBuilder: (context, error, stackTrace) {
-          return Container(
-            height: 180.h,
-            width: double.infinity,
-            color: Colors.grey[200],
-            child: const Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.broken_image, size: 40, color: Colors.grey),
-                Text('Image unavailable'),
-              ],
-            ),
-          );
-        },
+    return CircleAvatar(
+      radius: 20.r,
+      backgroundColor: Colors.grey.shade300,
+      child: ClipOval(
+        child: SizedBox(
+          width: 40.w,
+          height: 40.h,
+          child: image == null
+              ? buildFallbackAvatar()
+              : Image(
+                  image: image,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return buildFallbackAvatar();
+                  },
+                ),
+        ),
       ),
     );
   }
 
-  // Post Action Buttons
+  Widget buildPostImage() {
+    final image = resolveCardImage(postImageUrl);
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8.r),
+      child: image == null
+          ? Container(
+              height: 180.h,
+              width: double.infinity,
+              color: Colors.grey.shade200,
+              child: const Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.image_not_supported,
+                      size: 40,
+                      color: Colors.grey,
+                    ),
+                    Text('No image available'),
+                  ],
+                ),
+              ),
+            )
+          : Image(
+              image: image,
+              width: double.infinity,
+              height: 180.h,
+              fit: BoxFit.contain,
+              loadingBuilder: (context, child, progress) {
+                if (progress == null) return child;
+
+                return Container(
+                  height: 180.h,
+                  color: Colors.grey.shade200,
+                  child: const Center(child: CircularProgressIndicator()),
+                );
+              },
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  height: 180.h,
+                  width: double.infinity,
+                  color: Colors.grey.shade200,
+                  child: const Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.broken_image, size: 40, color: Colors.grey),
+                        Text('Image unavailable'),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+    );
+  }
+
   Widget postAction({
     required IconData icon,
     required String label,
@@ -138,7 +172,6 @@ class NewsFeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // User Information
             Row(
               children: [
                 buildAvatar(),
@@ -173,20 +206,11 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             SizedBox(height: 12.h),
-
-            // Post Content
             CustomText(text: postContent, fontSize: 14.sp, color: Colors.black),
-
             SizedBox(height: 10.h),
-
-            // Post Image
             if (postImageUrl != null) buildPostImage(),
-
             SizedBox(height: 8.h),
-
-            // Like Count
             Row(
               children: [
                 Icon(Icons.thumb_up, color: fbPrimary, size: 16.sp),
@@ -198,10 +222,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             const Divider(),
-
-            // Like, Comment and Share
             Row(
               children: [
                 postAction(
@@ -221,10 +242,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             const Divider(),
-
-            // Write a Comment
             Row(
               children: [
                 buildAvatar(),
@@ -247,9 +265,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             SizedBox(height: 10.h),
-
             CustomText(
               text: 'View comments',
               fontSize: 12.sp,

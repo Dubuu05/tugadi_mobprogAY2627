@@ -1,26 +1,21 @@
+
 import 'package:flutter/material.dart';
 
 class CustomText extends StatelessWidget {
-  const CustomText({
-    super.key,
-    required this.text,
-    required this.fontSize,
-    required this.color,
-    this.fontFamily = 'Roboto',
-    this.fontWeight = FontWeight.normal,
-    this.textAlign = TextAlign.left,
-    this.letterSpacing = 0,
-    this.fontStyle = FontStyle.normal,
-  });
-
   final String text;
   final double fontSize;
-  final double letterSpacing;
   final Color color;
   final FontWeight fontWeight;
   final TextAlign textAlign;
-  final String fontFamily;
-  final FontStyle fontStyle;
+
+  const CustomText({
+    super.key,
+    required this.text,
+    this.fontSize = 14,
+    this.color = Colors.black,
+    this.fontWeight = FontWeight.normal,
+    this.textAlign = TextAlign.start,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,12 +23,9 @@ class CustomText extends StatelessWidget {
       text,
       textAlign: textAlign,
       style: TextStyle(
-        fontFamily: fontFamily,
         fontSize: fontSize,
         color: color,
         fontWeight: fontWeight,
-        fontStyle: fontStyle,
-        letterSpacing: letterSpacing,
       ),
     );
   }

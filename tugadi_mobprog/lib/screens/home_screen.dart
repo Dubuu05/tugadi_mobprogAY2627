@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -33,7 +34,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ][selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
-          fontFamily: 'Roboto',
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -44,7 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
           NewsFeedScreen(),
           Center(child: Text('Friends')),
           NotificationScreen(),
-          Center(child: Text('Profile')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
