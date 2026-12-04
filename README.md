@@ -21,7 +21,7 @@ I completed all five enhancements: dynamic posts, dynamic AppBar title, addition
 
 One challenge was making the navigation icons visible and highlighting the selected page. I solved this by using different icon colors and activeIcon. I also used the selected index to change the AppBar title. For the posts, I used ListView.builder to display them more easily.
 
-## Laboratory 2: Discussion
+## Laboratory 3: Discussion
 I integrated the NewsFeedCard widget into the Profile screen to display posts. I also used CustomInformation for the About tab and GridView for the Photos tab.
 
 One challenge was handling asset and network images. I addressed this by adding image handling and fallback displays. I also connected the ProfileScreen to the Home screen so it would display properly.
