@@ -30,7 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
             'Chikahan',
             'Friends',
             'Notifications',
-            'Profile',
+            'Jerome Tugadi',
           ][selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
