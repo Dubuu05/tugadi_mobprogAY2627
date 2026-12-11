@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../widgets/newsfeed_card.dart';
 
@@ -7,7 +7,6 @@ class NewsFeedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Dynamic Post Data
     final List<Map<String, dynamic>> posts = [
       {
         'userName': 'Jerome D. Tugadi',
@@ -29,7 +28,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'BINI Aiah',
-        'postContent': 'Hello Blooms! Thank you for always supporting us. We love you! ðŸŒ¸',
+        'postContent': 'Hello Blooms! Thank you for always supporting us. We love you!',
         'numOfLikes': 15000,
         'date': 'November 17',
         'avatarUrl': 'https://i.pravatar.cc/150?img=47',
@@ -38,7 +37,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'BINI Colet',
-        'postContent': 'Keep smiling and spreading positive energy! ðŸ’—',
+        'postContent': 'Keep smiling and spreading positive energy!',
         'numOfLikes': 18000,
         'date': 'November 17',
         'avatarUrl': 'https://i.pravatar.cc/150?img=48',
@@ -47,7 +46,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'BINI Maloi',
-        'postContent': 'Hiii Blooooms! Miss na namin kayo! ðŸ¥¹ðŸŒ¸',
+        'postContent': 'Hiii Blooooms! Miss na namin kayo!',
         'numOfLikes': 25000,
         'date': 'November 18',
         'avatarUrl': 'https://i.pravatar.cc/150?img=49',
@@ -56,8 +55,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'BINI Gwen',
-        'postContent':
-            'Always believe in yourself. You are stronger than you think! âœ¨',
+        'postContent': 'Always believe in yourself. You are stronger than you think!',
         'numOfLikes': 17000,
         'date': 'November 18',
         'avatarUrl': 'https://i.pravatar.cc/150?img=50',
@@ -66,7 +64,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'BINI Stacey',
-        'postContent': 'Serving confidence and good vibes today! ðŸ’…',
+        'postContent': 'Serving confidence and good vibes today!',
         'numOfLikes': 22000,
         'date': 'November 19',
         'avatarUrl': 'https://i.pravatar.cc/150?img=51',
@@ -75,8 +73,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'BINI Mikha',
-        'postContent':
-            'Thank you Blooms for making every moment special. â¤ï¸',
+        'postContent': 'Thank you Blooms for making every moment special.',
         'numOfLikes': 30000,
         'date': 'November 19',
         'avatarUrl': 'https://i.pravatar.cc/150?img=52',
@@ -85,8 +82,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'BINI Jhoanna',
-        'postContent':
-            'Leadership is about growing together. Love you, girls! ðŸŒ·',
+        'postContent': 'Leadership is about growing together. Love you, girls!',
         'numOfLikes': 20000,
         'date': 'November 20',
         'avatarUrl': 'https://i.pravatar.cc/150?img=53',
@@ -95,7 +91,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'BINI Sheena',
-        'postContent': 'Dance, laugh, and enjoy every little moment! ðŸ’ƒ',
+        'postContent': 'Dance, laugh, and enjoy every little moment!',
         'numOfLikes': 19000,
         'date': 'November 20',
         'avatarUrl': 'https://i.pravatar.cc/150?img=54',
@@ -104,7 +100,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'BINI Official',
-        'postContent': 'WALO HANGGANG DULO! Thank you for your endless love and support, Blooms! ðŸŒ¸',
+        'postContent': 'WALO HANGGANG DULO! Thank you for your endless love and support, Blooms!',
         'numOfLikes': 50000,
         'date': 'November 21',
         'avatarUrl': 'https://i.pravatar.cc/150?img=55',
@@ -113,8 +109,7 @@ class NewsFeedScreen extends StatelessWidget {
       },
       {
         'userName': 'ABS-CBN News',
-        'postContent':
-            'BINI, PATULOY NA NAGHAHATID NG PRIDE SA OPM AT PINOY POP MUSIC',
+        'postContent': 'BINI, PATULOY NA NAGHAHATID NG PRIDE SA OPM AT PINOY POP MUSIC',
         'numOfLikes': 12000,
         'date': 'November 21',
         'avatarUrl': 'https://logo.clearbit.com/abs-cbn.com',

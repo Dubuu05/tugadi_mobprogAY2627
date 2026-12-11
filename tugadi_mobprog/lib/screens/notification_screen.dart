@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../widgets/custom_info.dart' as notif;
 
@@ -7,132 +7,126 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final notifications = [
+      {
+        'name': 'Jerome D. Tugadi',
+        'post': 'Pantrapiko',
+        'avatar': 'https://i.pravatar.cc/150?img=12',
+        'image': 'https://picsum.photos/800/500',
+        'date': 'November 11',
+        'likes': 100,
+      },
+      {
+        'name': 'ABS-CBN News',
+        'post': 'P-POP NAGMANEHO NG HINDI HAWAK ANG MANIBELA',
+        'avatar': 'https://logo.clearbit.com/abs-cbn.com',
+        'image': 'https://picsum.photos/800/501',
+        'date': 'November 11',
+        'likes': 1000,
+      },
+      {
+        'name': 'BINI Aiah',
+        'post': 'Hello Blooms! Thank you for always supporting us. We love you!',
+        'avatar': 'https://i.pravatar.cc/150?img=47',
+        'image': 'https://picsum.photos/800/512',
+        'date': 'November 17',
+        'likes': 15000,
+      },
+      {
+        'name': 'BINI Colet',
+        'post': 'Keep smiling and spreading positive energy!',
+        'avatar': 'https://i.pravatar.cc/150?img=48',
+        'image': 'https://picsum.photos/800/513',
+        'date': 'November 17',
+        'likes': 18000,
+      },
+      {
+        'name': 'BINI Maloi',
+        'post': 'Hiii Blooooms! Miss na namin kayo!',
+        'avatar': 'https://i.pravatar.cc/150?img=49',
+        'image': 'https://picsum.photos/800/514',
+        'date': 'November 18',
+        'likes': 25000,
+      },
+      {
+        'name': 'BINI Gwen',
+        'post': 'Always believe in yourself. You are stronger than you think!',
+        'avatar': 'https://i.pravatar.cc/150?img=50',
+        'image': 'https://picsum.photos/800/515',
+        'date': 'November 18',
+        'likes': 17000,
+      },
+      {
+        'name': 'BINI Stacey',
+        'post': 'Serving confidence and good vibes today!',
+        'avatar': 'https://i.pravatar.cc/150?img=51',
+        'image': 'https://picsum.photos/800/516',
+        'date': 'November 19',
+        'likes': 22000,
+      },
+      {
+        'name': 'BINI Mikha',
+        'post': 'Thank you Blooms for making every moment special.',
+        'avatar': 'https://i.pravatar.cc/150?img=52',
+        'image': 'https://picsum.photos/800/517',
+        'date': 'November 19',
+        'likes': 30000,
+      },
+      {
+        'name': 'BINI Jhoanna',
+        'post': 'Leadership is about growing together. Love you, girls!',
+        'avatar': 'https://i.pravatar.cc/150?img=53',
+        'image': 'https://picsum.photos/800/518',
+        'date': 'November 20',
+        'likes': 20000,
+      },
+      {
+        'name': 'BINI Sheena',
+        'post': 'Dance, laugh, and enjoy every little moment!',
+        'avatar': 'https://i.pravatar.cc/150?img=54',
+        'image': 'https://picsum.photos/800/519',
+        'date': 'November 20',
+        'likes': 19000,
+      },
+      {
+        'name': 'BINI Official',
+        'post': 'WALO HANGGANG DULO! Thank you for your endless love and support, Blooms!',
+        'avatar': 'https://i.pravatar.cc/150?img=55',
+        'image': 'https://picsum.photos/800/520',
+        'date': 'November 21',
+        'likes': 50000,
+      },
+      {
+        'name': 'ABS-CBN News',
+        'post': 'BINI, PATULOY NA NAGHAHATID NG PRIDE SA OPM AT PINOY POP MUSIC',
+        'avatar': 'https://logo.clearbit.com/abs-cbn.com',
+        'image': 'https://picsum.photos/800/521',
+        'date': 'November 21',
+        'likes': 12000,
+      },
+    ];
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: const [
-              notif.Notification(
-                name: 'BINI Aiah',
-                imageUrl: 'assets/images/owl.jpg',
-                post: 'Aiah',
-                description: 'liked your post. â¤ï¸',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Colet',
-                imageUrl: 'https://i.pravatar.cc/150?img=48',
-                post: 'Colet',
-                description: 'commented: Thank you for supporting BINI! ðŸŒ¸',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Maloi',
-                post: 'Maloi',
-                description: 'liked your photo. ðŸ’—',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Gwen',
-                post: 'Gwen',
-                description: 'mentioned you in a comment.',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Stacey',
-                post: 'Stacey',
-                description: 'started following you.',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Mikha',
-                post: 'Mikha',
-                description: 'liked your post. ðŸ”¥',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Jhoanna',
-                post: 'Jhoanna',
-                description: 'commented: Hello Blooms! ðŸŒ·',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Sheena',
-                post: 'Sheena',
-                description: 'reacted to your post with â¤ï¸.',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Official',
-                post: 'BINI',
-                description: 'posted a new photo. ðŸŒ¸',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Aiah',
-                imageUrl: 'assets/images/owl.jpg',
-                post: 'Aiah',
-                description: 'started following you.',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Colet',
-                imageUrl: 'https://i.pravatar.cc/150?img=48',
-                post: 'Colet',
-                description: 'mentioned you in a post.',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Maloi',
-                post: 'Maloi',
-                description: 'commented: Love you, Blooms! ðŸ’•',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Gwen',
-                post: 'Gwen',
-                description: 'liked your comment.',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Stacey',
-                post: 'Stacey',
-                description: 'shared a new update.',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Mikha',
-                post: 'Mikha',
-                description: 'reacted to your photo. ðŸ”¥',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Jhoanna',
-                post: 'Jhoanna',
-                description: 'started following you.',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Sheena',
-                post: 'Sheena',
-                description: 'commented: Keep shining! âœ¨',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Official',
-                post: 'BINI',
-                description: 'shared a new group photo.',
-              ),
-              Divider(),
-              notif.Notification(
-                name: 'BINI Maloi',
-                post: 'Maloi',
-                description: 'liked your recent post. ðŸŒ¸',
-              ),
-              Divider(),
-            ],
-          ),
+        child: ListView.separated(
+          itemCount: notifications.length,
+          separatorBuilder: (context, index) => const Divider(height: 1),
+          itemBuilder: (context, index) {
+            final post = notifications[index];
+
+            return notif.Notification(
+              name: post['name'] as String,
+              post: post['post'] as String,
+              description: 'shared a new post.',
+              imageUrl: post['avatar'] as String,
+              profileImageUrl: post['avatar'] as String,
+              postContent: post['post'] as String,
+              postImageUrl: post['image'] as String,
+              date: post['date'] as String,
+              numOfLikes: post['likes'] as int,
+            );
+          },
         ),
       ),
     );

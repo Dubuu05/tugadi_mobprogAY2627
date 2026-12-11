@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 
 
 ImageProvider? _postImage(String? path) {
@@ -34,7 +35,23 @@ class PostCard extends StatelessWidget {
     final avatar = _postImage(profileImageUrl);
     final postImage = _postImage(imageUrl);
 
-    return Card(
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DetailScreen(
+              userName: userName,
+              postContent: postContent,
+              date: date,
+              numOfLikes: numOfLikes,
+              imageUrl: imageUrl ?? '',
+              profileImageUrl: profileImageUrl ?? '',
+            ),
+          ),
+        );
+      },
+      child: Card(
       margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
       color: Colors.white,
       child: Padding(
@@ -127,8 +144,6 @@ class PostCard extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 }
-
-

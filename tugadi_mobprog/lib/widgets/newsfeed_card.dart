@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
 ImageProvider? resolveCardImage(String? path) {
@@ -162,7 +163,23 @@ class NewsFeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DetailScreen(
+              userName: userName,
+              postContent: postContent,
+              date: date,
+              numOfLikes: numOfLikes,
+              imageUrl: postImageUrl ?? '',
+              profileImageUrl: avatarUrl ?? '',
+            ),
+          ),
+        );
+      },
+      child: Card(
       color: Colors.white,
       elevation: 1,
       margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
@@ -275,6 +292,8 @@ class NewsFeedCard extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 }
+
+
